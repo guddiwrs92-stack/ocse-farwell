@@ -1,1 +1,181 @@
 @import "tailwindcss";
+
+:root {
+  --deep-midnight: #12071f;
+  --royal-purple: #3a1670;
+  --soft-amethyst: #8b5cf6;
+  --pale-lavender: #e9ddff;
+  --gold: #d4af37;
+
+  --glass-bg: rgba(20, 8, 38, 0.64);
+  --glass-border: rgba(212, 175, 55, 0.36);
+  --lavender-border: rgba(233, 221, 255, 0.22);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--deep-midnight);
+  color: var(--pale-lavender);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 22%, var(--royal-purple) 0%, var(--deep-midnight) 58%, #090311 100%);
+  color: var(--pale-lavender);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+body.intro-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Static cinematic overlays */
+.cinema-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 54%, rgba(8, 2, 15, 0.72) 100%);
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Typography & Hero Title Card */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.farewell-depth-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f3dc8c 0%, var(--gold) 45%, var(--pale-lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 rgba(58, 22, 112, 0.65)) drop-shadow(0 16px 34px rgba(10, 3, 18, 0.85));
+}
+
+/* Glassmorphism Card */
+.luxury-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(6, 2, 14, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 4 Highlight Medallions */
+.medallion-card {
+  position: relative;
+  width: 100%;
+  max-width: 204px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(58, 22, 112, 0.78), rgba(18, 7, 31, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 18px 40px rgba(6, 2, 14, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+
+.medallion-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.36) 0%, rgba(139, 92, 246, 0.08) 65%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.medallion-card:hover,
+.medallion-card.is-tapped {
+  border-color: rgba(139, 92, 246, 0.88);
+}
+
+.medallion-card:hover::before,
+.medallion-card.is-tapped::before {
+  opacity: 1;
+}
+
+.medallion-emoji {
+  font-size: clamp(3.6rem, 7vw, 4.5rem);
+  line-height: 1;
+  animation: floatGentle 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes cameraSheenSweep {
+  0% { transform: translateX(-140%); }
+  100% { transform: translateX(240%); }
+}
+
+.animate-camera-sheen {
+  animation: cameraSheenSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+@media (max-width: 768px) {
+  .luxury-card,
+  .medallion-card {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .medallion-card {
+    max-width: 162px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
