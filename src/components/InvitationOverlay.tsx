@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
+import {
+  buildCalendarIcs,
+  buildWhatsAppShareUrl,
+  computeTimeLeft,
+  DRESS_CODE_SWATCHES,
+  END_TIME,
+  START_TIME,
+  START_TIME_DISPLAY,
+  TIMELINE,
+  type TimeLeft,
+} from '../eventConfig';
 import { playSoftChime } from '../utils/audio';
+import MessageWall from './MessageWall';
 
 interface InvitationOverlayProps {
   reducedMotion: boolean;
   onCelebrate: (message: string) => void;
-}
-
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
 }
 
 interface ConfettiPiece {
@@ -22,24 +27,12 @@ interface ConfettiPiece {
   color: string;
 }
 
-const TARGET_DATE = new Date('2026-12-26T11:00:00').getTime();
-
 const HIGHLIGHTS = [
   { emoji: '🎁', label: 'Surprise Gifts', sub: null, note: 'Unwrap thoughtful keepsakes & surprises!' },
   { emoji: '🍕', label: 'Yummy Food', sub: null, note: 'Curated treats & festive bites await!' },
   { emoji: '👑', label: 'Mr. & Ms. Farewell', sub: 'Title Awards', note: 'Who will take home the crown?' },
   { emoji: '🎭', label: 'Entertainment', sub: null, note: 'Music, performances & unforgettable moments!' },
 ];
-
-function computeTimeLeft(): TimeLeft {
-  const diff = Math.max(0, TARGET_DATE - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
 
 export default function InvitationOverlay({ reducedMotion, onCelebrate }: InvitationOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -156,19 +149,7 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
   };
 
   const handleDownloadCalendar = () => {
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Batch 2026-27//Farewell Party//EN',
-      'BEGIN:VEVENT',
-      'DTSTART:20261226T053000Z',
-      'DTEND:20261226T083000Z',
-      'SUMMARY:Farewell Party - Batch 2026-27',
-      "DESCRIPTION:Over? No, just a new beginning differently. Come, let's make the last memories unforgettable.",
-      'LOCATION:Orchids Central School of Excellence',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
+    const ics = buildCalendarIcs();
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -187,10 +168,7 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
     onCelebrate('See you on the purple carpet! 💜');
   };
 
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-    "You're invited to the Farewell Party · Batch 2026-27!\n📅 Date: 26 December 2026\n🕚 Time: 11 AM to 2 PM\n📍 Venue: Orchids Central School of Excellence\nOpen your 3D invite: " +
-      (typeof window !== 'undefined' ? window.location.href : '')
-  )}`;
+  const whatsappUrl = buildWhatsAppShareUrl();
 
   return (
     <div ref={containerRef} className="relative z-10 pointer-events-none">
@@ -311,7 +289,9 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               <span aria-hidden="true" className="text-lg leading-snug">🕚</span>
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#d4af37] block">Time</span>
-                <span className="font-normal">11 AM to 2 PM</span>
+                <span className="font-normal">
+                  {START_TIME} to {END_TIME}
+                </span>
               </div>
             </div>
 
@@ -341,6 +321,91 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               Share on WhatsApp
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* SECTION 3B: Dress Code Card */}
+      <section className="px-5 py-10 flex items-center justify-center">
+        <div className="scroll-reveal w-full max-w-2xl luxury-card border border-[#d4af37]/40 p-7 sm:p-10 text-center space-y-6 pointer-events-auto">
+          <div className="space-y-1.5">
+            <p className="text-[11px] tracking-[0.28em] uppercase text-[#d4af37]">
+              Red Carpet Attire
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff] tracking-wide">
+              Dress Code
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-center pt-1">
+            <div className="rounded-2xl border border-[#d4af37]/20 bg-[#12071f]/55 px-5 py-6 space-y-2">
+              <span aria-hidden="true" className="text-4xl block">
+                🤵
+              </span>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Boys</p>
+              <h3 className="font-display text-xl text-[#e9ddff]">Formal Suit</h3>
+              <p className="text-xs sm:text-sm text-[#e9ddff]/80 leading-relaxed">
+                Sharp, classy &amp; ready for the red carpet
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#d4af37]/20 bg-[#12071f]/55 px-5 py-6 space-y-2">
+              <span aria-hidden="true" className="text-4xl block">
+                👗
+              </span>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Girls</p>
+              <h3 className="font-display text-xl text-[#e9ddff]">Saree</h3>
+              <p className="text-xs sm:text-sm text-[#e9ddff]/80 leading-relaxed">
+                Elegant, graceful &amp; in shades of purple if you like 💜
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent" />
+
+          <div className="space-y-3">
+            <div className="flex items-center justify-center gap-3" aria-label="Suggested purple palette">
+              {DRESS_CODE_SWATCHES.map((hex) => (
+                <span
+                  key={hex}
+                  title={hex}
+                  className="w-6 h-6 rounded-full border border-[#d4af37]/60 shadow-sm"
+                  style={{ backgroundColor: hex }}
+                />
+              ))}
+            </div>
+            <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
+              Let&apos;s make it a night to remember, dress to impress!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3C: Event Timeline */}
+      <section className="px-5 py-12 flex items-center justify-center">
+        <div className="scroll-reveal w-full max-w-xl luxury-card p-7 sm:p-10 space-y-7 pointer-events-auto">
+          <div className="text-center space-y-1.5">
+            <p className="text-[11px] tracking-[0.28em] uppercase text-[#d4af37]">
+              Show Flow
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff] tracking-wide">
+              Event Timeline
+            </h2>
+          </div>
+
+          <ol className="relative border-l border-[#d4af37]/35 ml-3 sm:ml-5 space-y-5 text-left">
+            {TIMELINE.map((item) => (
+              <li key={item.time} className="pl-6 relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.75)]"
+                />
+                <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d4af37]">
+                  {item.time}
+                </p>
+                <p className="text-sm sm:text-base text-[#e9ddff]/95 mt-0.5">{item.title}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -387,6 +452,9 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
         </div>
       </section>
 
+      {/* Optional Lightweight Message Wall (silently hidden if unavailable) */}
+      <MessageWall onCelebrate={onCelebrate} />
+
       {/* SECTION 5: Live Countdown & Grand Finale Footer */}
       <footer className="min-h-[75dvh] flex flex-col items-center justify-center px-5 pt-12 pb-20 text-center">
         <div className="scroll-reveal w-full max-w-xl mx-auto luxury-card p-7 sm:p-11 space-y-8 pointer-events-auto">
@@ -395,7 +463,7 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               Countdown To The Stage
             </p>
             <h2 className="font-display text-xl sm:text-2xl text-[#e9ddff]">
-              26 December 2026 · 11:00 AM
+              26 December 2026 · {START_TIME_DISPLAY}
             </h2>
           </div>
 

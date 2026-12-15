@@ -1,23 +1,15 @@
 import { useEffect, useState } from 'react';
-
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-const TARGET_DATE = new Date('2026-12-26T11:00:00').getTime();
-
-function computeTimeLeft(): TimeLeft {
-  const diff = Math.max(0, TARGET_DATE - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
+import {
+  buildCalendarIcs,
+  buildWhatsAppShareUrl,
+  computeTimeLeft,
+  DRESS_CODE_SWATCHES,
+  END_TIME,
+  START_TIME,
+  TIMELINE,
+  type TimeLeft,
+} from '../eventConfig';
+import MessageWall from './MessageWall';
 
 export default function StaticFallback() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(computeTimeLeft);
@@ -29,19 +21,7 @@ export default function StaticFallback() {
   }, []);
 
   const handleDownloadIcs = () => {
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Batch 2026-27//Farewell Party//EN',
-      'BEGIN:VEVENT',
-      'DTSTART:20261226T053000Z',
-      'DTEND:20261226T083000Z',
-      'SUMMARY:Farewell Party - Batch 2026-27',
-      'DESCRIPTION:Over? No, just a new beginning differently. Come, let\'s make the last memories unforgettable.',
-      'LOCATION:Orchids Central School of Excellence',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
+    const ics = buildCalendarIcs();
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -51,10 +31,7 @@ export default function StaticFallback() {
     URL.revokeObjectURL(url);
   };
 
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-    "You're invited to the Farewell Party · Batch 2026-27!\nDate: 26 December 2026\nTime: 11 AM to 2 PM\nVenue: Orchids Central School of Excellence\n" +
-      window.location.href
-  )}`;
+  const whatsappUrl = buildWhatsAppShareUrl();
 
   const highlights = [
     { emoji: '🎁', label: 'Surprise Gifts', sub: null },
@@ -95,7 +72,7 @@ export default function StaticFallback() {
 
         <div className="space-y-3 text-sm sm:text-base text-[#e9ddff]/95 text-left border-y border-[#d4af37]/20 py-5">
           <p>📅 <strong className="font-medium text-[#d4af37]">Date:</strong> 26 December 2026</p>
-          <p>🕚 <strong className="font-medium text-[#d4af37]">Time:</strong> 11 AM to 2 PM</p>
+          <p>🕚 <strong className="font-medium text-[#d4af37]">Time:</strong> {START_TIME} to {END_TIME}</p>
           <p>📍 <strong className="font-medium text-[#d4af37]">Venue:</strong> Orchids Central School of Excellence</p>
         </div>
 
@@ -118,6 +95,56 @@ export default function StaticFallback() {
         </div>
       </section>
 
+      <section className="w-full max-w-2xl luxury-card border border-[#d4af37]/40 p-7 sm:p-10 space-y-6">
+        <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff]">Dress Code</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+          <div className="rounded-2xl border border-[#d4af37]/20 bg-[#12071f]/55 px-5 py-6 space-y-2">
+            <span aria-hidden="true" className="text-4xl block">🤵</span>
+            <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Boys</p>
+            <h3 className="font-display text-xl text-[#e9ddff]">Formal Suit</h3>
+            <p className="text-xs sm:text-sm text-[#e9ddff]/80">
+              Sharp, classy &amp; ready for the red carpet
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#d4af37]/20 bg-[#12071f]/55 px-5 py-6 space-y-2">
+            <span aria-hidden="true" className="text-4xl block">👗</span>
+            <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Girls</p>
+            <h3 className="font-display text-xl text-[#e9ddff]">Saree</h3>
+            <p className="text-xs sm:text-sm text-[#e9ddff]/80">
+              Elegant, graceful &amp; in shades of purple if you like 💜
+            </p>
+          </div>
+        </div>
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent" />
+        <div className="space-y-3">
+          <div className="flex items-center justify-center gap-3">
+            {DRESS_CODE_SWATCHES.map((hex) => (
+              <span
+                key={hex}
+                className="w-6 h-6 rounded-full border border-[#d4af37]/60"
+                style={{ backgroundColor: hex }}
+              />
+            ))}
+          </div>
+          <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
+            Let&apos;s make it a night to remember, dress to impress!
+          </p>
+        </div>
+      </section>
+
+      <section className="w-full max-w-xl luxury-card p-7 sm:p-10 space-y-6 text-left">
+        <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff] text-center">Event Timeline</h2>
+        <ol className="relative border-l border-[#d4af37]/35 ml-3 space-y-5">
+          {TIMELINE.map((item) => (
+            <li key={item.time} className="pl-6 relative">
+              <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#d4af37]" />
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d4af37]">{item.time}</p>
+              <p className="text-sm sm:text-base text-[#e9ddff]/95 mt-0.5">{item.title}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
         {highlights.map((item) => (
           <div key={item.label} className="flex flex-col items-center gap-3">
@@ -131,6 +158,10 @@ export default function StaticFallback() {
           </div>
         ))}
       </section>
+
+      <div className="w-full">
+        <MessageWall />
+      </div>
 
       <footer className="w-full space-y-6 pb-12">
         <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
