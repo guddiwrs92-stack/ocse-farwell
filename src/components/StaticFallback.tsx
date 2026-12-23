@@ -3,7 +3,6 @@ import {
   buildCalendarIcs,
   buildWhatsAppShareUrl,
   computeTimeLeft,
-  DRESS_CODE_SWATCHES,
   END_TIME,
   START_TIME,
   type TimeLeft,
@@ -72,7 +71,7 @@ export default function StaticFallback() {
         <div className="space-y-3 text-sm sm:text-base text-[#e9ddff]/95 text-left border-y border-[#d4af37]/20 py-5">
           <p>📅 <strong className="font-medium text-[#d4af37]">Date:</strong> 26 December 2026</p>
           <p>🕚 <strong className="font-medium text-[#d4af37]">Time:</strong> {START_TIME} to {END_TIME}</p>
-          <p>📍 <strong className="font-medium text-[#d4af37]">Venue:</strong> Orchids Central School of Excellence</p>
+          <p>📍 <strong className="font-medium text-[#d4af37]">Venue:</strong> Orchids Central School of Excellence,Pal</p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
@@ -110,25 +109,14 @@ export default function StaticFallback() {
             <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Girls</p>
             <h3 className="font-display text-xl text-[#e9ddff]">Saree</h3>
             <p className="text-xs sm:text-sm text-[#e9ddff]/80">
-              Elegant, graceful &amp; in shades of purple if you like 💜
+              Wrapped in tradition, shining with elegance.
             </p>
           </div>
         </div>
         <div className="w-full h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent" />
-        <div className="space-y-3">
-          <div className="flex items-center justify-center gap-3">
-            {DRESS_CODE_SWATCHES.map((hex) => (
-              <span
-                key={hex}
-                className="w-6 h-6 rounded-full border border-[#d4af37]/60"
-                style={{ backgroundColor: hex }}
-              />
-            ))}
-          </div>
-          <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
-            Let&apos;s make it a night to remember, dress to impress!
-          </p>
-        </div>
+        <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
+          Let&apos;s make the celebration full of lifetime memories
+        </p>
       </section>
 
       <section className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">

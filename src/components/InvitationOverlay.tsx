@@ -3,7 +3,6 @@ import {
   buildCalendarIcs,
   buildWhatsAppShareUrl,
   computeTimeLeft,
-  DRESS_CODE_SWATCHES,
   END_TIME,
   START_TIME,
   START_TIME_DISPLAY,
@@ -298,7 +297,7 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               <span aria-hidden="true" className="text-lg leading-snug">📍</span>
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#d4af37] block">Venue</span>
-                <span className="font-normal">Orchids Central School of Excellence</span>
+                <span className="font-normal">Orchids Central School of Excellence,Pal</span>
               </div>
             </div>
           </div>
@@ -354,28 +353,16 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               <p className="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Girls</p>
               <h3 className="font-display text-xl text-[#e9ddff]">Saree</h3>
               <p className="text-xs sm:text-sm text-[#e9ddff]/80 leading-relaxed">
-                Elegant, graceful &amp; in shades of purple if you like 💜
+                Wrapped in tradition, shining with elegance.
               </p>
             </div>
           </div>
 
           <div className="w-full h-px bg-gradient-to-r from-transparent via-[#d4af37]/45 to-transparent" />
 
-          <div className="space-y-3">
-            <div className="flex items-center justify-center gap-3" aria-label="Suggested purple palette">
-              {DRESS_CODE_SWATCHES.map((hex) => (
-                <span
-                  key={hex}
-                  title={hex}
-                  className="w-6 h-6 rounded-full border border-[#d4af37]/60 shadow-sm"
-                  style={{ backgroundColor: hex }}
-                />
-              ))}
-            </div>
-            <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
-              Let&apos;s make it a night to remember, dress to impress!
-            </p>
-          </div>
+          <p className="italic text-xs sm:text-sm text-[#e9ddff]/85">
+            Let&apos;s make the celebration full of lifetime memories
+          </p>
         </div>
       </section>
 
@@ -387,7 +374,7 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               What Awaits You
             </p>
             <h2 className="font-display text-2xl sm:text-4xl text-[#e9ddff] tracking-wide">
-              Evening Highlights
+              Highlights
             </h2>
           </div>
 

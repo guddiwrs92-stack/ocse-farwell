@@ -1,4 +1,4 @@
-// Easy-to-edit event time, dress code & Google Apps Script configuration
+// Easy-to-edit event time & Google Apps Script configuration
 
 export const START_TIME = '11 AM';
 export const START_TIME_DISPLAY = '11:00 AM';
@@ -16,8 +16,6 @@ export const ICS_END_LOCAL = '20261226T150000';
 // Optional Google Apps Script Web App URL for the Message Wall
 // Can also be set via VITE_APPS_SCRIPT_URL in .env
 export const APPS_SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL as string | undefined)?.trim() || '';
-
-export const DRESS_CODE_SWATCHES = ['#3a1670', '#8b5cf6', '#c9a7ff', '#e9ddff'] as const;
 
 export interface TimeLeft {
   days: number;
@@ -56,7 +54,7 @@ export function buildCalendarIcs(): string {
     `DTEND;TZID=${EVENT_TIMEZONE}:${ICS_END_LOCAL}`,
     'SUMMARY:Farewell Party - Batch 2026-27',
     "DESCRIPTION:Over? No, just a new beginning differently. Come, let's make the last memories unforgettable.",
-    'LOCATION:Orchids Central School of Excellence',
+    'LOCATION:Orchids Central School of Excellence\\,Pal',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -65,6 +63,6 @@ export function buildCalendarIcs(): string {
 export function buildWhatsAppShareUrl(): string {
   const url = typeof window !== 'undefined' ? window.location.href : '';
   return `https://wa.me/?text=${encodeURIComponent(
-    `You're invited to the Farewell Party · Batch 2026-27!\n📅 Date: 26 December 2026\n🕚 Time: ${START_TIME}-${END_TIME}\n📍 Venue: Orchids Central School of Excellence\nOpen your 3D invite: ${url}`
+    `You're invited to the Farewell Party · Batch 2026-27!\n📅 Date: 26 December 2026\n🕚 Time: ${START_TIME}-${END_TIME}\n📍 Venue: Orchids Central School of Excellence,Pal\nOpen your 3D invite: ${url}`
   )}`;
 }
