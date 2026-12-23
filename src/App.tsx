@@ -3,7 +3,12 @@ import GameHud from './components/GameHud';
 import InvitationOverlay from './components/InvitationOverlay';
 import LoadingScreen from './components/LoadingScreen';
 import StaticFallback from './components/StaticFallback';
-import { setSfxMuted, toggleAmbientMusic } from './utils/audio';
+import {
+  cycleFarewellTrack,
+  getCurrentTrack,
+  setSfxMuted,
+  toggleAmbientMusic,
+} from './utils/audio';
 import {
   detectInitialQuality,
   downgradeQualityTier,
@@ -23,6 +28,7 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [sfxMuted, setSfxMutedState] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
+  const [trackTitle, setTrackTitle] = useState(() => getCurrentTrack().title);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [sceneReady, setSceneReady] = useState(false);
   const [tiltNeedsPermission, setTiltNeedsPermission] = useState(false);
@@ -149,8 +155,18 @@ export default function App() {
   }, []);
 
   const handleToggleMusic = useCallback(() => {
-    setMusicOn((prev) => toggleAmbientMusic(!prev));
-  }, []);
+    const playing = toggleAmbientMusic(!musicOn);
+    setMusicOn(playing);
+    if (playing) {
+      showToast(`♪ Now playing: ${getCurrentTrack().title}`);
+    }
+  }, [musicOn, showToast]);
+
+  const handleSwitchTrack = useCallback(() => {
+    const next = cycleFarewellTrack();
+    setTrackTitle(next.title);
+    showToast(`♪ Now playing: ${next.title}`);
+  }, [showToast]);
 
   const handleRequestTilt = useCallback(async () => {
     const devOrient = window.DeviceOrientationEvent as unknown as {
@@ -196,8 +212,10 @@ export default function App() {
         stage={stage}
         sfxMuted={sfxMuted}
         musicOn={musicOn}
+        trackTitle={trackTitle}
         onToggleSfx={handleToggleSfx}
         onToggleMusic={handleToggleMusic}
+        onSwitchTrack={handleSwitchTrack}
         onReplayGift={() => setStage('intro')}
         scrollProgress={scrollProgress}
         tiltNeedsPermission={tiltNeedsPermission}

@@ -1,36 +1,21 @@
-// Easy-to-edit event time, timeline, dress code & Google Apps Script configuration
+// Easy-to-edit event time, dress code & Google Apps Script configuration
 
-export const START_TIME = '10 AM';
-export const START_TIME_DISPLAY = '10:00 AM';
-export const END_TIME = '2:30 PM';
+export const START_TIME = '11 AM';
+export const START_TIME_DISPLAY = '11:00 AM';
+export const END_TIME = '3 PM';
 
 // Countdown target in IST (UTC+05:30)
-export const COUNTDOWN_TARGET_ISO = '2026-12-26T10:00:00+05:30';
+export const COUNTDOWN_TARGET_ISO = '2026-12-26T11:00:00+05:30';
 export const COUNTDOWN_TARGET_MS = new Date(COUNTDOWN_TARGET_ISO).getTime();
 
 // Calendar (.ics) local start/end in Asia/Kolkata
 export const EVENT_TIMEZONE = 'Asia/Kolkata';
-export const ICS_START_LOCAL = '20261226T100000';
-export const ICS_END_LOCAL = '20261226T143000';
+export const ICS_START_LOCAL = '20261226T110000';
+export const ICS_END_LOCAL = '20261226T150000';
 
 // Optional Google Apps Script Web App URL for the Message Wall
 // Can also be set via VITE_APPS_SCRIPT_URL in .env
 export const APPS_SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL as string | undefined)?.trim() || '';
-
-export interface TimelineItem {
-  time: string;
-  title: string;
-}
-
-// Easy-to-edit schedule array
-export const TIMELINE: TimelineItem[] = [
-  { time: '10:00 AM', title: 'Arrival & Welcome' },
-  { time: '10:30 AM', title: 'Opening Ceremony & Speeches' },
-  { time: '11:15 AM', title: 'Performances & Entertainment' },
-  { time: '12:30 PM', title: 'Lunch & Fun Games' },
-  { time: '1:30 PM', title: 'Mr. & Ms. Farewell Announcement' },
-  { time: '2:00 PM', title: 'Memories, Photos & Goodbyes' },
-];
 
 export const DRESS_CODE_SWATCHES = ['#3a1670', '#8b5cf6', '#c9a7ff', '#e9ddff'] as const;
 

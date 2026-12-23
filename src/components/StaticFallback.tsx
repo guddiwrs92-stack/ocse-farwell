@@ -6,7 +6,6 @@ import {
   DRESS_CODE_SWATCHES,
   END_TIME,
   START_TIME,
-  TIMELINE,
   type TimeLeft,
 } from '../eventConfig';
 import MessageWall from './MessageWall';
@@ -130,19 +129,6 @@ export default function StaticFallback() {
             Let&apos;s make it a night to remember, dress to impress!
           </p>
         </div>
-      </section>
-
-      <section className="w-full max-w-xl luxury-card p-7 sm:p-10 space-y-6 text-left">
-        <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff] text-center">Event Timeline</h2>
-        <ol className="relative border-l border-[#d4af37]/35 ml-3 space-y-5">
-          {TIMELINE.map((item) => (
-            <li key={item.time} className="pl-6 relative">
-              <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#d4af37]" />
-              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d4af37]">{item.time}</p>
-              <p className="text-sm sm:text-base text-[#e9ddff]/95 mt-0.5">{item.title}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">

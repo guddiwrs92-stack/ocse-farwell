@@ -7,7 +7,6 @@ import {
   END_TIME,
   START_TIME,
   START_TIME_DISPLAY,
-  TIMELINE,
   type TimeLeft,
 } from '../eventConfig';
 import { playSoftChime } from '../utils/audio';
@@ -377,35 +376,6 @@ export default function InvitationOverlay({ reducedMotion, onCelebrate }: Invita
               Let&apos;s make it a night to remember, dress to impress!
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 3C: Event Timeline */}
-      <section className="px-5 py-12 flex items-center justify-center">
-        <div className="scroll-reveal w-full max-w-xl luxury-card p-7 sm:p-10 space-y-7 pointer-events-auto">
-          <div className="text-center space-y-1.5">
-            <p className="text-[11px] tracking-[0.28em] uppercase text-[#d4af37]">
-              Show Flow
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl text-[#e9ddff] tracking-wide">
-              Event Timeline
-            </h2>
-          </div>
-
-          <ol className="relative border-l border-[#d4af37]/35 ml-3 sm:ml-5 space-y-5 text-left">
-            {TIMELINE.map((item) => (
-              <li key={item.time} className="pl-6 relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.75)]"
-                />
-                <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d4af37]">
-                  {item.time}
-                </p>
-                <p className="text-sm sm:text-base text-[#e9ddff]/95 mt-0.5">{item.title}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

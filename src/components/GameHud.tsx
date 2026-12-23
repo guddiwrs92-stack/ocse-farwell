@@ -4,8 +4,10 @@ interface GameHudProps {
   stage: 'intro' | 'invitation';
   sfxMuted: boolean;
   musicOn: boolean;
+  trackTitle: string;
   onToggleSfx: () => void;
   onToggleMusic: () => void;
+  onSwitchTrack: () => void;
   onReplayGift: () => void;
   scrollProgress: number;
   tiltNeedsPermission: boolean;
@@ -17,8 +19,10 @@ export default function GameHud({
   stage,
   sfxMuted,
   musicOn,
+  trackTitle,
   onToggleSfx,
   onToggleMusic,
+  onSwitchTrack,
   onReplayGift,
   scrollProgress,
   tiltNeedsPermission,
@@ -73,34 +77,44 @@ export default function GameHud({
           <span className="hidden sm:inline">{sfxMuted ? 'SFX Off' : 'SFX On'}</span>
         </button>
 
-        {stage === 'invitation' && (
-          <>
-            <button
-              type="button"
-              onClick={onToggleMusic}
-              aria-label={musicOn ? 'Pause ambient music' : 'Play ambient music'}
-              title={musicOn ? 'Pause ambient music' : 'Play ambient music'}
-              className={`h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium border transition-colors cursor-pointer backdrop-blur-sm ${
-                musicOn
-                  ? 'border-[#d4af37] bg-[#3a1670]/85 text-[#d4af37]'
-                  : 'border-[#d4af37]/35 bg-[#12071f]/75 text-[#e9ddff] hover:border-[#d4af37]'
-              }`}
-            >
-              <span aria-hidden="true">🎵</span>
-              <span className="hidden sm:inline">{musicOn ? 'Music On' : 'Music'}</span>
-            </button>
+        <button
+          type="button"
+          onClick={onToggleMusic}
+          aria-label={musicOn ? `Pause farewell music (${trackTitle})` : 'Play farewell music'}
+          title={musicOn ? `Pause ${trackTitle}` : `Play ${trackTitle}`}
+          className={`h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium border transition-colors cursor-pointer backdrop-blur-sm ${
+            musicOn
+              ? 'border-[#d4af37] bg-[#3a1670]/85 text-[#d4af37]'
+              : 'border-[#d4af37]/35 bg-[#12071f]/75 text-[#e9ddff] hover:border-[#d4af37]'
+          }`}
+        >
+          <span aria-hidden="true">🎵</span>
+          <span className="hidden sm:inline">{musicOn ? trackTitle : 'Music'}</span>
+        </button>
 
-            <button
-              type="button"
-              onClick={onReplayGift}
-              aria-label="Replay 3D gift box intro"
-              title="Replay 3D gift box intro"
-              className="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium border border-[#e9ddff]/25 bg-[#12071f]/75 text-[#e9ddff] hover:border-[#d4af37] transition-colors cursor-pointer backdrop-blur-sm"
-            >
-              <span aria-hidden="true">🎁</span>
-              <span className="hidden sm:inline">Replay</span>
-            </button>
-          </>
+        {musicOn && (
+          <button
+            type="button"
+            onClick={onSwitchTrack}
+            aria-label="Switch farewell tune"
+            title="Switch farewell tune"
+            className="h-9 px-2.5 rounded-full flex items-center gap-1 text-xs font-medium border border-[#d4af37]/40 bg-[#12071f]/75 text-[#e9ddff] hover:border-[#d4af37] transition-colors cursor-pointer backdrop-blur-sm"
+          >
+            <span aria-hidden="true">⏭</span>
+          </button>
+        )}
+
+        {stage === 'invitation' && (
+          <button
+            type="button"
+            onClick={onReplayGift}
+            aria-label="Replay 3D gift box intro"
+            title="Replay 3D gift box intro"
+            className="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium border border-[#e9ddff]/25 bg-[#12071f]/75 text-[#e9ddff] hover:border-[#d4af37] transition-colors cursor-pointer backdrop-blur-sm"
+          >
+            <span aria-hidden="true">🎁</span>
+            <span className="hidden sm:inline">Replay</span>
+          </button>
         )}
       </div>
 
